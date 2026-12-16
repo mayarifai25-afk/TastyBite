@@ -13,7 +13,14 @@ import "dotenv/config";
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const app = express();
-app.use(cors());
+// FRONTEND_URL = your website link(s), comma separated, no trailing slash
+app.use(
+  cors(
+    process.env.FRONTEND_URL
+      ? { origin: process.env.FRONTEND_URL.split(",").map((u) => u.trim()) }
+      : undefined
+  )
+);
 app.use(express.json());
 app.use("/image", express.static("image"));
 
@@ -55,9 +62,25 @@ const avatarUpload = multer({
 });
 
 /* ================== MySQL Connection ================== */
-const db = mysql.createConnection(process.env.DATABASE_URL);
+// Online (TiDB Cloud): set DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, DB_SSL=true
+// Local (XAMPP): keep using DATABASE_URL
+const db = mysql.createPool(
+  process.env.DB_HOST
+    ? {
+        host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT) || 4000,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        database: process.env.DB_NAME,
+        ssl: process.env.DB_SSL === "true" ? { minVersion: "TLSv1.2" } : undefined,
+        waitForConnections: true,
+        connectionLimit: 5,
+        enableKeepAlive: true,
+      }
+    : process.env.DATABASE_URL
+);
 
-db.connect((err) => {
+db.query("SELECT 1", (err) => {
   if (err) console.log("DB connection error:", err);
   else console.log("✅ MySQL connected");
 });
@@ -94,6 +117,8 @@ const withImageURL = (req, item) => ({
   ...item,
   image: fileURL(req, item.image),
 });
+
+app.get("/", (req, res) => res.send("TastyBite API is running ✅"));
 
 /* ================== MENU ROUTES ================== */
 app.get("/menu", (req, res) => {
@@ -200,13 +225,12 @@ app.post("/orders", (req, res) => {
   if (!customer || !items || items.length === 0)
     return res.status(400).json({ message: "Order is empty" });
 
-  // link the order to the account that has the same email
   const q =
-    "INSERT INTO orders (name, email, location, total, user_id) VALUES (?, ?, ?, ?, (SELECT id FROM users WHERE email = ? LIMIT 1))";
+    "INSERT INTO orders (name, email, location, total) VALUES (?, ?, ?, ?)";
 
   db.query(
     q,
-    [customer.name, customer.email, customer.Location, total, customer.email],
+    [customer.name, customer.email, customer.Location, total],
     (err, result) => {
       if (err) return res.status(500).json(err);
 
@@ -229,24 +253,6 @@ app.post("/orders", (req, res) => {
       );
     }
   );
-});
-
-// logged-in users: their own orders
-app.get("/my-orders", requireAuth, async (req, res) => {
-  try {
-    const [orders] = await db.promise().query(
-      "SELECT id, total, status, created_at FROM orders WHERE user_id = ? ORDER BY id DESC",
-      [req.user.id]
-    );
-    const [items] = await db.promise().query(
-      "SELECT i.order_id, i.item_name, i.quantity FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.user_id = ?",
-      [req.user.id]
-    );
-    res.json(orders.map((o) => ({ ...o, items: items.filter((i) => i.order_id === o.id) })));
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: "Database error" });
-  }
 });
 
 /* ================== REGISTER ================== */
@@ -438,7 +444,7 @@ app.get("/admin/overview", requireAdmin, async (req, res) => {
       SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS d, COUNT(*) AS orders, SUM(total) AS total
       FROM orders
       WHERE status <> 'cancelled' AND created_at >= CURDATE() - INTERVAL 6 DAY
-      GROUP BY DATE(created_at)`);
+      GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d')`);
     const top = await q(`
       SELECT oi.item_name, SUM(oi.quantity) AS qty
       FROM order_items oi
@@ -464,7 +470,7 @@ app.get("/admin/overview", requireAdmin, async (req, res) => {
 // orders: change status
 app.patch("/admin/orders/:id", requireAdmin, (req, res) => {
   const { status } = req.body;
-  if (!["pending", "preparing", "on_the_way", "delivered", "cancelled"].includes(status))
+  if (!["pending", "preparing", "delivered", "cancelled"].includes(status))
     return res.status(400).json({ message: "Invalid status" });
   db.query("UPDATE orders SET status = ? WHERE id = ?", [status, req.params.id], (err) =>
     err ? fail(res)(err) : res.json({ success: true })
@@ -480,7 +486,7 @@ app.get("/admin/customers", requireAdmin, async (req, res) => {
                COUNT(o.id) AS orders, COALESCE(SUM(o.total), 0) AS spent
         FROM users u
         LEFT JOIN orders o ON o.email = u.email AND o.status <> 'cancelled'
-        GROUP BY u.id ORDER BY u.id DESC`)
+        GROUP BY u.id, u.name, u.email, u.role, u.created_at ORDER BY u.id DESC`)
     );
   } catch (err) {
     fail(res)(err);
