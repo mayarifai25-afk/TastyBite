@@ -1,0 +1,1105 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #fff8f5;
+  color: #2e2e2e;
+  scroll-behavior: smooth;
+}
+/* HEADER */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  padding: 15px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+header h1 , footer h3 {
+  font-size: 1.8em;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+header a , footer a {
+  text-decoration: none;
+  color: white;
+  margin: 0 15px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+header a:hover , footer a:hover {
+  color: #e5533f;
+}
+header :hover::after {
+  width: 100%;
+}
+
+
+/* HERO SECTION */
+.hero {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1500&q=80')
+    center/cover no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero h2 {
+  font-size: 3.2em;
+  margin-bottom: 10px;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero p {
+  font-size: 1.3em;
+  color: #f0f0f0;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: #ff6347;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(255, 99, 71, 0.4);
+}
+
+.btn:hover {
+  background: #e5533f;
+  box-shadow: 0 6px 14px rgba(255, 99, 71, 0.5);
+  transform: translateY(-2px);
+}
+
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 8px;
+  
+}
+
+.about-text {
+  flex: 1 1 400px;
+}
+
+.about-text h2 {
+  color: #ff6347;
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.about-image {
+  flex: 1 1 400px;
+  text-align: center;
+}
+
+.about-image img {
+  width: 90%;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+#feedback {
+  background-color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#feedback h2 {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-size: 2.5em;
+  color: #ff6347;
+  margin-bottom: 40px;
+}
+
+.testimonial-slider {
+  overflow: hidden;
+  position: relative;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 25px;
+  animation: slide 20s linear infinite;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.testimonial-card {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  width: 280px;
+  flex-shrink: 0;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.testimonial-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 2px solid #ff6347;
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card img:hover {
+  transform: scale(1.1);
+}
+
+.testimonial-card p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+.testimonial-card h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ff6347;
+  margin-bottom: 3px;
+}
+
+.testimonial-card span {
+  font-size: 13px;
+  color: #888;
+}
+
+.dots {
+  margin-top: 30px;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  background-color: #eee;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 6px;
+  border: 2px solid #ff6347;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #ff6347;
+  transform: scale(1.2);
+}
+
+/* --- MENU PAGE --- */
+
+.menu {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.menuTitle {
+  font-size: 2.5em;
+  color: #ff6347;
+  margin-bottom: 40px;
+}
+
+/* Container for all menu items */
+.menuList {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+/* Each menu item card */
+.menuItem {
+  width: 260px;
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Image box */
+.menuItem > div {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 12px;
+}
+.menuItem-image {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.menuItem-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.menu, .cart, .about, .contact, .daily-specials {
+  padding-top: 120px;
+}
+
+/* Name */
+.menuItem h1 {
+  font-size: 1.1em;
+  margin: 10px 0;
+}
+
+/* Price */
+.menuItem p {
+  color: #ff6347;
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+/* Container */
+.addContainer {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #fff8f0;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.addTitle {
+  color: #ff6347;
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.addForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 35px 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+/* Inputs & File */
+.addInput {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.addInput:focus {
+  border-color: #ff6347;
+  box-shadow: 0 0 5px rgba(255, 99, 71, 0.5);
+  outline: none;
+}
+
+/* Button */
+.addButton {
+  background: linear-gradient(90deg, #ff6347, #ff8561);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.addButton:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #ff8561, #ff6347);
+}
+
+
+/* Daily Specials Section */
+.daily-specials {
+  background-color: #f9f5f0;
+  padding: 50px 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  
+}
+
+.daily-specials .container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.daily-specials h2 {
+  color: #d35400;
+  margin-bottom: 40px;
+}
+
+.daily-specials .cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.daily-specials .card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 250px;
+ overflow:hidden;
+  transition: transform 0.3s;
+}
+
+.daily-specials .card:hover {
+  transform: translateY(-5px);
+}
+
+.daily-specials .card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.daily-specials .card-content {
+  padding: 20px;
+}
+
+.daily-specials .card-content h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.daily-specials .card-content p {
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.daily-specials .card-content p strong {
+  color: #e74c3c;
+}
+
+.daily-specials .card-content a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #d35400;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.daily-specials .card-content a:hover {
+  background-color: #e67e22;
+}
+/* الكارد العام لكل عنصر */
+.menuItem {
+  width: 220px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menuItem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* الصورة داخل الكارد */
+.menuItem img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* اسم المنتج */
+.menuItem h3 {
+  font-size: 18px;
+  margin: 10px 0 5px 0;
+  color: #333;
+}
+
+/* السعر */
+.menuItem p {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+/* زر Add to Cart */
+.menuItem .btn {
+  background-color: #ff6b6b;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.menuItem .btn:hover {
+  background-color: #ff4b4b;
+  transform: scale(1.05);
+}
+/*contact 
+/* Container */
+.contact {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #fff1ec;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.contact h2 {
+  color: #ff6347;
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Inputs */
+.contact input ,.contact textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.contact input:focus , .contact textarea:focus {
+  border-color: #ff6347;
+  box-shadow: 0 0 5px rgba(255, 99, 71, 0.5);
+  outline: none;
+}
+
+/* Button */
+.contact button {
+  background: linear-gradient(90deg, #ff6347, #ff8561);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #ff8561, #ff6347);
+}
+/* Result Box */
+.result {
+  width: 90%;
+  max-width: 400px;
+  margin: 25px auto 0 auto;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #ff8561;
+  background-color: #fffaf5;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  text-align: left;
+}
+
+.result h3 {
+  color: #ff6347;
+  margin-bottom: 12px;
+}
+
+.result p {
+  margin: 6px 0;
+  font-size: 1em;
+  color: #333;
+}
+
+
+footer {
+  background: #2e2e2e;
+  color: #fff;
+  text-align: center;
+  padding: 18px;
+  font-size: 0.8em;
+   font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+/* تصميم الـ container للـ menu */
+.menuContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 20px;
+  justify-content: center;
+  margin-top: 50px;
+
+}
+
+/* Container */
+.contactContainer {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #fff1ec;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.contactTitle {
+  color: #ff6347;
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+/* Form */
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Inputs */
+.contactInput, 
+.contactTextarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.contactInput:focus, 
+.contactTextarea:focus {
+  border-color: #ff6347;
+  box-shadow: 0 0 5px rgba(255, 99, 71, 0.5);
+  outline: none;
+}
+
+/* Button */
+.contactButton {
+  background: linear-gradient(90deg, #ff6347, #ff8561);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contactButton:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, #ff8561, #ff6347);
+}
+
+
+.authContainer {
+  margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.authContainer h2 {
+ color: #ff6347;
+}
+.authBox {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.authInput {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.authButton {
+  background: #ff6347;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.switchAuth {
+  margin-top: 15px;
+  color: #ff6347;
+  cursor: pointer;
+}
+
+
+/* ===================== RESPONSIVE (Mobile First) ===================== */
+@media (max-width: 600px) {
+
+  /* ===== HEADER ===== */
+  header {
+    padding: 6px 10px;
+  }
+
+  header h1 {
+    font-size: 1em;
+  }
+
+  header a {
+    font-size: 0.75em;
+    margin: 0 4px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 100px 12px 50px;
+  }
+
+  .hero h2 {
+    font-size: 1.3em;
+  }
+
+  .hero p {
+    font-size: 0.85em;
+  }
+
+  .btn {
+    font-size: 0.75em;
+    padding: 8px 14px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-container {
+    flex-direction: column;
+  }
+
+  .about-text h2 {
+    font-size: 1.3em;
+  }
+
+  .about-text p {
+    font-size: 13px;
+  }
+
+  /* ===== MENU ===== */
+  .menuContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .menuItem {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .menuItem img {
+    height: 110px;
+  }
+
+  .menuItem h3 {
+    font-size: 13px;
+  }
+
+  .menuItem p {
+    font-size: 12px;
+  }
+#feedback h2{
+  font-size: 1.2em;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.daily-specials h2{
+  font-size: 1.0em;
+  text-align: center;
+  margin-bottom: 20px;
+}
+  .menuItem .btn {
+    font-size: 0.7em;
+    padding: 6px 10px;
+  }
+
+  /* ===== CART ===== */
+  /* ===== CART ===== */
+.cart-container {
+  padding: 15px;
+  padding-top: 100px;
+  max-width: 400px; /* قللنا العرض */
+  margin: 0 auto; /* نحطو بالوسط */
+}
+
+.cart-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  width: 100%; /* تأكد العرض يوافق ال container */
+}
+
+.cart-item-image {
+  width: 80px; /* صغر الصورة شوي */
+  border-radius: 8px;
+}
+
+.cart-item-right {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 8px;
+}
+
+.cart-item-details h3 {
+  font-size: 14px;
+}
+
+.cart-item-details p {
+  font-size: 12px;
+}
+
+.counter-buttons button {
+  padding: 2px 8px;
+  font-size: 0.8em;
+}
+
+.counter-buttons span {
+  min-width: 18px;
+  font-size: 0.9em;
+}
+
+.btn1 {
+  padding: 10px 20px;
+  font-size: 0.85em;
+  border-radius: 25px;
+  width: 100%; /* يوّسع الزر للعرض كامل */
+  max-width: 250px; /* لكنه لا يكون كبير جدًا */
+  margin-left: auto;
+  margin-right: auto; /* الزر بالوسط */
+}
+  /* ===== AUTH ===== */
+  .authBox {
+    width: 95%;
+    padding: 25px;
+  }
+
+  .authBox h2 {
+    font-size: 1.6em;
+  }
+
+  .authInput, .authButton {
+    font-size: 0.9em;
+    padding: 10px;
+  }
+
+  .switchAuth {
+    font-size: 0.85em;
+  }
+
+  /* ===== CONTACT / ADD FORM ===== */
+  .contactForm, .addForm {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .contactInput, .contactTextarea, .addInput {
+    font-size: 0.85em;
+    padding: 10px;
+  }
+
+  .contactButton, .addButton {
+    font-size: 0.85em;
+    padding: 10px 20px;
+  }
+
+  /* ===== DAILY SPECIALS ===== */
+  .daily-specials .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .daily-specials .card {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .daily-specials .card img {
+    height: 110px;
+  }
+
+  .daily-specials .card-content h3 {
+    font-size: 13px;
+  }
+
+  .daily-specials .card-content p {
+    font-size: 12px;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonial-track {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    animation: none;
+    padding: 0 12px;
+  }
+
+  .testimonial-card {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .testimonial-card img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .testimonial-card p {
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .testimonial-card h4 {
+    font-size: 13px;
+  }
+
+  .testimonial-card span {
+    font-size: 11px;
+  }
+
+  .dots {
+    margin-top: 15px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+  }
+  .authBox {
+    width: 70%;
+    padding: 20px;
+  }
+.addContainer{
+  width: 85%;
+  padding: 20px;
+}
+.addTitle{
+  font-size: 1.2em;
+  margin-top: 35px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+
+  .authBox h2 {
+    font-size: 1.5em;
+  }
+
+  .authInput {
+    padding: 8px;
+    font-size: 0.9em;
+  }
+
+  .authButton {
+    padding: 10px;
+    font-size: 0.9em;
+  }
+
+  .switchAuth {
+    font-size: 0.8em;
+  }
+  /* Container */
+  .contact {
+    padding: 40px 15px;
+  }
+
+  .contact h2 {
+     font-size: 1.2em;
+  margin-top: 35px;
+  margin-bottom: 20px;
+  text-align: center;
+  }
+
+  /* Form */
+  .contactForm {
+    width: 85%;
+    padding: 15px;
+    
+  }
+
+  .contactInput,
+  .contactTextarea ,
+  .contactButton{
+    font-size: 0.85em; /* صغر النصوص داخل الحقول */
+    padding: 8px;
+  }
+
+  .contactButton {
+    font-size: 0.85em;
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+}
+
+
+/* ===================== LOGIN POPUP (Auth modal) ===================== */
+/* خليه آخر شي بالملف 3shan ye3mel override 3ala l .authBox l adime */
+.authOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.authModal {
+  position: relative;
+  background: #fff;
+  color: #222;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 32px 24px 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.authModal h2 {
+  color: #ff6347;
+  margin: 0 0 16px;
+}
+
+/* l box jwa l modal: bala background/shadow w 3ared kemel */
+.authModal .authBox {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.authClose {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+}
+
+.authClose:hover {
+  color: #000;
+}

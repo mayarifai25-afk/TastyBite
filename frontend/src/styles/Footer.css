@@ -1,0 +1,127 @@
+.site-footer {
+  padding: 60px 5% 0;
+  background: #1f1f23;
+  color: #cfcfd6;
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-align: left;
+}
+.footer-grid {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col h4 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.footer-col p {
+  line-height: 1.7;
+}
+.site-footer a {
+  margin: 0;
+  width: fit-content;
+  color: #cfcfd6;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.25s;
+}
+.site-footer a:hover {
+  color: #ff6347;
+}
+.site-footer .footer-logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+}
+.site-footer .footer-logo span {
+  color: #ff6347;
+}
+
+.footer-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-line svg {
+  color: #ff6347;
+  flex-shrink: 0;
+}
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.site-footer .footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: background 0.25s, transform 0.25s;
+}
+.site-footer .footer-social a:hover {
+  background: #ff6347;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #8f8f9a;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    padding-top: 44px;
+    text-align: center;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer-col {
+    align-items: center;
+  }
+  .footer-line,
+  .footer-social {
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  footer {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+  footer, footer * {
+    text-align: left !important;
+  }
+  footer div, footer ul, footer section {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    justify-items: start !important;
+  }
+  footer p, footer li {
+    justify-content: flex-start !important;
+  }
+  footer p, footer ul, footer h3, footer h4 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+  }
+}

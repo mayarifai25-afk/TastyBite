@@ -1,0 +1,118 @@
+.fb-section {
+  padding: 90px 0;
+  background: #fff8f5;
+  overflow: hidden;
+}
+.fb-head {
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 44px;
+}
+.fb-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ff6347;
+}
+.fb-head h2 {
+  font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+  color: #1f1f23;
+}
+
+.fb-slider {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.fb-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding: 12px 0 20px;
+  animation: fb-scroll 45s linear infinite;
+}
+.fb-slider:hover .fb-track {
+  animation-play-state: paused;
+}
+@keyframes fb-scroll {
+  to { transform: translateX(calc(-50% - 12px)); }
+}
+
+.fb-card {
+  width: 320px;
+  flex-shrink: 0;
+  padding: 28px 26px;
+  text-align: left;
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid #f6e3dc;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.fb-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(255, 99, 71, 0.18);
+}
+.fb-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #ffb400;
+}
+.fb-card p {
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #555;
+}
+.fb-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fb-author img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ff6347;
+}
+.fb-author h4 {
+  font-size: 1rem;
+  color: #1f1f23;
+}
+.fb-author span {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .fb-section {
+    padding: 60px 0;
+  }
+  .fb-card {
+    width: 270px;
+    padding: 22px 20px;
+  }
+  .fb-track {
+    animation-duration: 35s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-slider {
+    overflow-x: auto;
+  }
+  .fb-track {
+    animation: none;
+  }
+}
+.fb-letter {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #ff6347; color: #fff; font-weight: 700;
+}

@@ -1,0 +1,261 @@
+/* My Orders Page */
+.mo-page {
+  --mo-accent: #ff6347;
+  --mo-accent-soft: #fff4f1;
+  --mo-ink: #1f1f23;
+  --mo-muted: #7a7a86;
+  --mo-line: #f3e6e1;
+  --mo-track: #eadfda;
+  --mo-card: #ffffff;
+  --mo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  max-width: 780px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 130px 18px 64px;
+  font-family: "Poppins", sans-serif;
+  color: var(--mo-ink);
+}
+
+.mo-page h1 {
+  margin: 0 0 24px;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mo-ink);
+}
+
+/* Empty / Status Messages */
+.mo-msg {
+  padding: 28px 22px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--mo-muted);
+  background: var(--mo-card);
+  border: 1px dashed var(--mo-line);
+  border-radius: 20px;
+}
+
+.mo-msg a {
+  color: var(--mo-accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(255, 99, 71, 0.35);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.mo-msg a:hover {
+  border-bottom-color: var(--mo-accent);
+  opacity: 0.88;
+}
+
+/* Order Card */
+.mo-card {
+  margin-bottom: 18px;
+  padding: 24px 26px;
+  background: var(--mo-card);
+  border: 1px solid var(--mo-line);
+  border-radius: 22px;
+  box-shadow: 0 10px 28px -12px rgba(31, 31, 35, 0.1);
+  animation: mo-in 0.45s var(--mo-ease) backwards;
+  transition:
+    transform 0.22s var(--mo-ease),
+    box-shadow 0.22s var(--mo-ease),
+    border-color 0.22s var(--mo-ease);
+}
+
+.mo-card:hover {
+  transform: translateY(-2px);
+  border-color: #f4cfc4;
+  box-shadow: 0 16px 34px -14px rgba(255, 99, 71, 0.18);
+}
+
+.mo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.mo-row strong {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--mo-accent);
+}
+
+.mo-card small {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mo-muted);
+}
+
+.mo-card p {
+  margin: 12px 0 22px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #35353d;
+  overflow-wrap: anywhere;
+}
+
+/* Order Progress Stepper */
+.mo-steps {
+  display: flex;
+  align-items: flex-start;
+  margin: 6px 0 0;
+  padding: 16px 8px 4px;
+  list-style: none;
+  border-top: 1px solid #f7eeea;
+}
+
+.mo-steps li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--mo-muted);
+  transition: color 0.25s ease;
+}
+
+/* Step Dot */
+.mo-steps li::before {
+  content: "";
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0 auto 9px;
+  border-radius: 50%;
+  background: var(--mo-track);
+  border: 3px solid var(--mo-card);
+  box-shadow: 0 0 0 1.5px var(--mo-track);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  transition:
+    background-color 0.3s var(--mo-ease),
+    box-shadow 0.3s var(--mo-ease),
+    transform 0.3s var(--mo-ease);
+}
+
+/* Connecting Line */
+.mo-steps li + li::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 50%;
+  z-index: 1;
+  width: 100%;
+  height: 3px;
+  background: var(--mo-track);
+  transition: background-color 0.3s var(--mo-ease);
+}
+
+/* Completed Step */
+.mo-steps li.done {
+  color: var(--mo-ink);
+  font-weight: 600;
+}
+
+.mo-steps li.done::before {
+  content: "✓";
+  background: var(--mo-accent);
+  box-shadow: 0 4px 10px -2px rgba(255, 99, 71, 0.55);
+}
+
+.mo-steps li.done::after {
+  background: var(--mo-accent);
+}
+
+/* Active / Current Step */
+.mo-steps li.now {
+  color: var(--mo-accent);
+  font-weight: 700;
+}
+
+.mo-steps li.now::before {
+  content: "";
+  background: var(--mo-accent);
+  transform: scale(1.08);
+  animation: mo-pulse 1.7s infinite;
+}
+
+/* Cancelled State */
+.mo-cancelled {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #f8c9c2;
+  background: #fdeceb;
+  color: #b3261e;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes mo-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mo-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 99, 71, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 99, 71, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 99, 71, 0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 540px) {
+  .mo-page {
+    padding: 108px 14px 48px;
+  }
+
+  .mo-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .mo-steps li {
+    font-size: 0.72rem;
+  }
+
+  .mo-steps li::before {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+  }
+
+  .mo-steps li + li::after {
+    top: 8.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-card,
+  .mo-steps li.now::before {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,324 @@
+.cp-page {
+  --brand: #ff6347;
+  --brand-dark: #e5533f;
+  --ink: #1f1f23;
+  --muted: #6b6b76;
+  min-height: 100vh;
+  padding: 120px 5% 70px;
+  background: #fff8f5;
+  color: var(--ink);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- header ---------- */
+.cp-head {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: cp-fade-down 0.5s ease both;
+}
+.cp-head h1 {
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  font-weight: 700;
+}
+.cp-count {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #f6e3dc;
+}
+
+/* ---------- layout ---------- */
+.cp-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---------- items ---------- */
+.cp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cp-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  animation: cp-slide-in 0.5s ease both;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.cp-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.cp-img {
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 14px;
+  transition: transform 0.4s;
+}
+.cp-item:hover .cp-img {
+  transform: scale(1.05);
+}
+
+.cp-info {
+  flex: 1;
+  min-width: 0;
+}
+.cp-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.cp-unit {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- quantity ---------- */
+.cp-qty-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  background: #fff8f5;
+  border-radius: 999px;
+  border: 1px solid #f6e3dc;
+}
+.cp-qty-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.7rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.cp-qty-btn:hover {
+  background: var(--brand);
+  color: #fff;
+}
+.cp-qty-btn:active {
+  transform: scale(0.88);
+}
+.cp-qty {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+  animation: cp-pop 0.3s ease;
+}
+
+.cp-line {
+  min-width: 78px;
+  text-align: right;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand);
+  animation: cp-pop 0.3s ease;
+}
+
+/* ---------- summary ---------- */
+.cp-summary {
+  position: sticky;
+  top: 100px;
+  padding: 28px 24px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  animation: cp-slide-in-right 0.6s ease both;
+}
+.cp-summary h2 {
+  font-size: 1.25rem;
+  margin-bottom: 18px;
+}
+.cp-sum-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  color: var(--muted);
+  border-bottom: 1px dashed #eee;
+}
+.cp-sum-row.total {
+  margin-bottom: 22px;
+  padding-top: 16px;
+  border-bottom: none;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.cp-total {
+  color: var(--brand);
+  animation: cp-pop 0.3s ease;
+}
+
+/* ---------- buttons ---------- */
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6347, #ff8561);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 99, 71, 0.4);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.cp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255, 99, 71, 0.5);
+}
+.cp-btn.full {
+  width: 100%;
+}
+.cp-continue {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.cp-continue:hover {
+  color: var(--brand);
+}
+
+/* ---------- empty state ---------- */
+.cp-empty {
+  max-width: 460px;
+  margin: 40px auto 0;
+  padding: 50px 30px;
+  text-align: center;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  animation: cp-fade-up 0.6s ease both;
+}
+.cp-empty-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--brand);
+  background: #fff1ec;
+  border-radius: 50%;
+  animation: cp-float 2.6s ease-in-out infinite;
+}
+.cp-empty h2 {
+  margin-bottom: 8px;
+}
+.cp-empty p {
+  margin-bottom: 26px;
+  color: var(--muted);
+}
+
+/* ---------- animations ---------- */
+@keyframes cp-slide-in {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes cp-slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes cp-fade-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cp-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cp-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes cp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .cp-layout {
+    grid-template-columns: 1fr;
+  }
+  .cp-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .cp-page {
+    padding: 100px 4% 50px;
+  }
+  .cp-item {
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    padding: 12px;
+  }
+  .cp-img {
+    width: 80px;
+    height: 80px;
+  }
+  .cp-info {
+    flex: 1 1 calc(100% - 100px);
+  }
+  .cp-info h3 {
+    font-size: 1rem;
+  }
+  .cp-qty-box {
+    margin-left: 94px;
+  }
+  .cp-line {
+    margin-left: auto;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-head,
+  .cp-item,
+  .cp-summary,
+  .cp-empty,
+  .cp-empty-icon,
+  .cp-qty,
+  .cp-line,
+  .cp-total {
+    animation: none;
+  }
+}
