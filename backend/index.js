@@ -13,6 +13,7 @@ import "dotenv/config";
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const app = express();
+app.set("trust proxy", 1); // Render is behind a proxy: build https image links
 // FRONTEND_URL = your website link(s), comma separated, no trailing slash
 app.use(
   cors(
@@ -219,25 +220,30 @@ app.post("/feedback", requireAuth, avatarUpload.single("image"), (req, res) => {
 });
 
 /* ================== ORDERS ROUTE ================== */
+// user id if logged in, otherwise null (guest)
+const optionalUserId = (req) => {
+  try {
+    const token = req.headers.authorization?.split(" ")[1];
+    return jwt.verify(token, process.env.JWT_SECRET).id;
+  } catch {
+    return null;
+  }
+};
+
 app.post("/orders", (req, res) => {
   const { customer, items, total } = req.body;
 
   if (!customer || !items || items.length === 0)
     return res.status(400).json({ message: "Order is empty" });
 
-  const q =
-    "INSERT INTO orders (name, email, location, total) VALUES (?, ?, ?, ?)";
-
   db.query(
-    q,
-    [customer.name, customer.email, customer.Location, total],
+    "INSERT INTO orders (name, email, location, total, user_id) VALUES (?, ?, ?, ?, ?)",
+    [customer.name, customer.email, customer.Location, total, optionalUserId(req)],
     (err, result) => {
-      if (err) return res.status(500).json(err);
-
-      const orderId = result.insertId;
+      if (err) return fail(res)(err);
 
       const values = items.map((item) => [
-        orderId,
+        result.insertId,
         item.item_name,
         item.price,
         item.counter,
@@ -247,8 +253,31 @@ app.post("/orders", (req, res) => {
         "INSERT INTO order_items (order_id, item_name, price, quantity) VALUES ?",
         [values],
         (err2) => {
-          if (err2) return res.status(500).json(err2);
+          if (err2) return fail(res)(err2);
           res.json({ success: true });
+        }
+      );
+    }
+  );
+});
+
+// the logged-in user's own orders
+app.get("/my-orders", requireAuth, (req, res) => {
+  db.query(
+    "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC",
+    [req.user.id],
+    (err, orders) => {
+      if (err) return fail(res)(err);
+      if (orders.length === 0) return res.json([]);
+
+      db.query(
+        "SELECT * FROM order_items WHERE order_id IN (?)",
+        [orders.map((o) => o.id)],
+        (err2, items) => {
+          if (err2) return fail(res)(err2);
+          res.json(
+            orders.map((o) => ({ ...o, items: items.filter((i) => i.order_id === o.id) }))
+          );
         }
       );
     }
@@ -470,7 +499,7 @@ app.get("/admin/overview", requireAdmin, async (req, res) => {
 // orders: change status
 app.patch("/admin/orders/:id", requireAdmin, (req, res) => {
   const { status } = req.body;
-  if (!["pending", "preparing", "delivered", "cancelled"].includes(status))
+  if (!["pending", "preparing", "on_the_way", "delivered", "cancelled"].includes(status))
     return res.status(400).json({ message: "Invalid status" });
   db.query("UPDATE orders SET status = ? WHERE id = ?", [status, req.params.id], (err) =>
     err ? fail(res)(err) : res.json({ success: true })

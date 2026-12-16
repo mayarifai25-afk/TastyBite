@@ -54,9 +54,13 @@ const Contact = () => {
     };
 
     try {
+            const token = localStorage.getItem("token");
       const res = await fetch(`${API_URL}/orders`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
         body: JSON.stringify(orderData),
       });
       if (!res.ok) throw new Error("Order failed");
